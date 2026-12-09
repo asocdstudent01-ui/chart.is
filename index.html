@@ -1,0 +1,85 @@
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ソフトバンクホークス戦績</title>
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+<body>
+
+    <h1>福岡ソフトバンクホークス 2026年戦績</h1>
+
+    <h2>2026年シーズン成績</h2>
+
+    <p>順位：1位</p>
+    <p>試合数：143試合</p>
+    <p>勝利：91勝</p>
+    <p>敗北：49敗</p>
+    <p>引分：3分</p>
+    <p>勝率：.650</p>
+
+    <h2>勝敗グラフ</h2>
+
+    <div style="width: 80%; max-width: 700px;">
+        <canvas id="myChart"></canvas>
+    </div>
+
+    <script>
+        // 戦績データ
+        const labels = ['勝利', '敗北', '引分'];
+
+        const data = {
+            labels: labels,
+            datasets: [{
+                label: '2026年の試合数',
+                data: [91, 49, 3],
+                backgroundColor: [
+                    '#005BAC',
+                    '#E53935',
+                    '#FFC107'
+                ],
+                borderWidth: 1
+            }]
+        };
+
+        // グラフの設定
+        const config = {
+            type: 'bar',
+            data: data,
+            options: {
+                responsive: true,
+                plugins: {
+                    title: {
+                        display: true,
+                        text: 'ソフトバンクホークス 2026年戦績'
+                    },
+                    legend: {
+                        display: true
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        title: {
+                            display: true,
+                            text: '試合数'
+                        }
+                    }
+                }
+            }
+        };
+
+        // グラフの表示
+        new Chart(
+            document.getElementById('myChart'),
+            config
+        );
+    </script>
+
+</body>
+</html>
